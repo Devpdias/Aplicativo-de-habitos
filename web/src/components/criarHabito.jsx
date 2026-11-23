@@ -1,5 +1,6 @@
 import '../estilos/app.css';
 import { useState } from 'react';
+import { Plus } from "lucide-react";
 
 function CriarHabito({ aoCriar }) {
 
@@ -27,7 +28,7 @@ function CriarHabito({ aoCriar }) {
             className="adicionar"
             onClick={mandarHabito}
           >
-            Adicionar
+            <Plus />
           </button>
         </div>
       </section>
