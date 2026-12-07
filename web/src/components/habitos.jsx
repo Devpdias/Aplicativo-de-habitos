@@ -128,7 +128,6 @@ function Habitos() {
         <>
             <div>
                 <h1 className="text-3xl font-bold mb-4">Meus Hábitos</h1>
-                <Calendario></Calendario>
                 <EstatisticaDia dados={estatisticaDia}></EstatisticaDia>
                 <CriarHabito aoCriar={criarHabito} />
                 <div>
