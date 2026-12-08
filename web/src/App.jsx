@@ -5,6 +5,7 @@ import './estilos/App.css';
 import Layout from './components/layout.jsx'
 import Inicial from "./components/telaInicial.jsx";
 import NaoEncontrada from "./components/naoEncontrada.jsx";
+import Estatisticas from "./components/estatistica.jsx";
 
 function App() {
 
@@ -16,6 +17,7 @@ function App() {
                     <Route index element={<Inicial />} />
                     <Route path="/habitos" element={<Habitos />} />
                     <Route path="/importantes" element={<Importantes />} />
+                    <Route path="/estatisticas" element={<Estatisticas />} />
                 </Route>
             </Routes>
         </BrowserRouter>
