@@ -7,7 +7,10 @@ function EstatisticaMes() {
 
     useEffect(() => {
         async function buscarEstatisticaMes() {
-            const resposta = await fetch('http://localhost:3220/habitos/estatisticas/mes')
+            const hoje = new Date()
+            const ano = hoje.getFullYear()
+            const mes = hoje.getMonth() + 1
+            const resposta = await fetch(`http://localhost:3220/habitos/estatisticas/mes?ano=${ano}&mes=${mes}`)
             const dados = await resposta.json()
             setEstatisticaMes(dados.estatisticaMes)
         }
