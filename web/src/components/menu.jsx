@@ -1,5 +1,5 @@
 import { NavLink } from "react-router";
-import { PanelLeft, House, ListChecks, Star } from "lucide-react";
+import { PanelLeft, House, ListChecks, Star, ChartColumnIncreasing } from "lucide-react";
 
 function classeDoLink({ isActive }) {
     const base = "flex items-center gap-2 px-3 py-2 rounded-md border-l-4 hover:bg-white/10"
@@ -16,6 +16,7 @@ function Menu({ aberto, aoMudar }) {
             <NavLink to="/" end className={classeDoLink}><House className="size-4 shrink-0" />Página inicial</NavLink>
             <NavLink to="/habitos" className={classeDoLink}><ListChecks className="size-4 shrink-0" />Hábitos</NavLink>
             <NavLink to="/importantes" className={classeDoLink}><Star className="size-4 shrink-0" />Importantes</NavLink>
+            <NavLink to="/estatisticas" className={classeDoLink}><ChartColumnIncreasing className="size-4 shrink-0" />Estatisticas</NavLink>
         </nav>
     )
 }
