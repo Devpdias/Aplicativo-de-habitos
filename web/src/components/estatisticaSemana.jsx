@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer } from 'recharts'
+import GraficoPorcentagem from "./graficoPorcentagem"
 
 function EstatisticaSemana() {
     const [semana, setSemana] = useState([])
@@ -15,16 +15,11 @@ function EstatisticaSemana() {
 
 
     return (
-        <div>
-            <h2>Estatistica da semana</h2>
-            <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={semana}>
-                    <XAxis dataKey="dia" tickFormatter={(valor) => new Date(valor + "T00:00:00").toLocaleDateString('pt-BR', { weekday: 'short' })} />
-                    <YAxis tickFormatter={(valor) => `${valor}%`} />
-                    <Bar dataKey="porcentagem" fill="#8884d8" />
-                </BarChart>
-            </ResponsiveContainer>
-        </div>
+        <section className="cartao">
+            <h2>Estatística da semana</h2>
+            <p className="cartaoSubtitulo">Segunda a domingo</p>
+            <GraficoPorcentagem dados={semana} formatarDia={(valor) => new Date(valor + "T00:00:00").toLocaleDateString('pt-BR', { weekday: 'short' }).replace(".", "")} />
+        </section>
     )
 }
 

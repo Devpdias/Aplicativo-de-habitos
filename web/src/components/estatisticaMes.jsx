@@ -1,5 +1,5 @@
 import { useEffect ,useState } from "react";
-import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer } from 'recharts';
+import GraficoPorcentagem from "./graficoPorcentagem"
 
 
 function EstatisticaMes() {
@@ -18,16 +18,11 @@ function EstatisticaMes() {
     }, [])
 
     return (
-        <div>
-            <h2>Estatistica do Mes</h2>
-            <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={estatisticaMes}>
-                    <XAxis dataKey="dia" tickFormatter={(valor) => new Date(valor + "T00:00:00").getDate()}/>
-                    <YAxis tickFormatter={(valor) => `${valor}%`} />
-                    <Bar dataKey="porcentagem" fill="#8884d8" />
-                </BarChart>
-            </ResponsiveContainer>
-        </div>
+        <section className="cartao">
+            <h2>Estatística do mês</h2>
+            <p className="cartaoSubtitulo">{new Date().toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</p>
+            <GraficoPorcentagem dados={estatisticaMes} formatarDia={(valor) => new Date(valor + "T00:00:00").getDate()} />
+        </section>
     )
 }
 

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
 function Calendario() {
     const [estatisticaMes, setEstatisticaMes] = useState([])
@@ -44,32 +45,50 @@ function Calendario() {
     const hoje = formatarDataLocal(new Date())
 
     return (
-        <div className="calendarioContainer">
-            <h2>Calendário</h2>
+        <section className="cartao">
             <div className="calendarioNavegacao">
-                <button onClick={voltarMes}>{"←"}</button>
-                <span>{mesAtual.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</span>
-                <button onClick={avancarMes}>{"→"}</button>
+                <div>
+                    <h2>Calendário</h2>
+                    <p className="cartaoSubtitulo">{mesAtual.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}</p>
+                </div>
+                <div className="flex gap-2">
+                    <button className="botaoMes" onClick={voltarMes} aria-label="Mês anterior"><ChevronLeft className="size-4" /></button>
+                    <button className="botaoMes" onClick={avancarMes} aria-label="Próximo mês"><ChevronRight className="size-4" /></button>
+                </div>
             </div>
-            <div className="calendarioGrid">
+            <div className="calendarioGrid text-gray-400">
                 {diaSemanaAbreviado.map((dia, indice) => (
-                    <div key={indice} style={{ color: "black" }}>{dia}</div>
+                    <div key={indice}>{dia}</div>
                 ))}
             </div>
             <div className="calendarioGrid">
-                {celulasCompletas.map((celula, indice) => (
-                    celula === null ? <div key={indice}></div> : <div
-                        key={indice}
-                        style={{
-                            backgroundColor: `rgba(34, 197, 94, ${celula.porcentagem / 100})`,
-                            color: "black",
-                            border: celula.dia === hoje ? "3px solid rgb(36, 17, 17)" : "none"
-                        }}
-                    >
-                        {new Date(celula.dia + "T00:00:00").getDate()}
-                    </div>))}
+                {celulasCompletas.map((celula, indice) => {
+                    if (celula === null) {
+                        return <div key={indice}></div>
+                    }
+                    const futuro = celula.dia > hoje
+                    const classes = ["calendarioDia"]
+                    if (futuro) classes.push("calendarioDiaFuturo")
+                    if (celula.dia === hoje) classes.push("calendarioDiaHoje")
+                    if (celula.porcentagem >= 70) classes.push("calendarioDiaCheio")
+                    return (
+                        <div
+                            key={indice}
+                            className={classes.join(" ")}
+                            style={{ "--progresso": `${Math.min(celula.porcentagem, 100)}%` }}
+                            title={futuro ? undefined : `${Math.round(celula.porcentagem)}% concluído`}
+                        >
+                            {new Date(celula.dia + "T00:00:00").getDate()}
+                        </div>
+                    )
+                })}
             </div>
-        </div>
+            <div className="calendarioLegenda">
+                <span>0%</span>
+                <div className="calendarioLegendaBarra"></div>
+                <span>100%</span>
+            </div>
+        </section>
     )
 }
 
